@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generator Belajar Menulis Angka 1-10</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:"Trebuchet MS",Arial,sans-serif;background:linear-gradient(135deg,#bdf3ff,#6bd7f2 48%,#eaffff);color:#12435b}
+    .app{min-height:100vh;padding:16px;display:grid;place-items:center}
+    .sheet{width:min(1220px,100%);background:#fffefa;border:6px solid #0792c4;border-radius:30px;box-shadow:0 24px 55px rgba(7,93,130,.25);overflow:hidden}
+    header{padding:20px 24px 18px;background:linear-gradient(135deg,#027aaa,#42cdec);color:white}
+    .title-row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+    h1{margin:0;font-size:clamp(31px,4.8vw,54px);line-height:1.04}
+    .subtitle{margin-top:7px;font-size:18px;font-weight:900}
+    .badge{background:#fff;color:#08749c;border:3px solid #ffde66;border-radius:999px;padding:11px 18px;font-weight:900;white-space:nowrap}
+    .student{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .field{background:white;color:#16455f;border:3px solid #9de1f2;border-radius:16px;padding:10px 14px;display:flex;gap:10px;align-items:center;font-weight:900}
+    .field input{flex:1;border:0;border-bottom:2px dashed #9ed8ed;outline:0;background:transparent;font:inherit}
+    .main{padding:22px;display:grid;grid-template-columns:275px minmax(420px,1fr) 305px;gap:18px}
+    .panel{background:#fbfeff;border:3px solid #a8e3f2;border-radius:22px;padding:16px;box-shadow:0 6px 0 rgba(10,149,199,.08)}
+    .panel h2{margin:0 0 12px;color:#06698f;font-size:22px}
+    .number-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .number-btn{height:64px;border:0;border-radius:18px;background:linear-gradient(#fff,#e1f8ff);color:#06698f;font-size:31px;font-weight:900;cursor:pointer;box-shadow:inset 0 0 0 3px #9de1f2,0 5px 0 #b5e8f5}
+    .number-btn.active{background:linear-gradient(#12add9,#0786b5);color:white;box-shadow:inset 0 0 0 3px #045879,0 5px 0 #075f88}
+    .tip{margin-top:12px;padding:12px;background:#fff8dc;border:2px solid #ffe18a;border-radius:16px;color:#715a09;font-size:14px;line-height:1.35;font-weight:900}
+    .utility{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+    .utility button{border:0;border-radius:14px;padding:11px;background:#ff8fb3;color:white;font-weight:900;cursor:pointer}
+    .work{display:grid;grid-template-rows:auto 1fr auto auto;gap:14px;min-height:650px}
+    .activity-title{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    .activity-title h2{margin:0;font-size:clamp(25px,3vw,36px);color:#06698f}
+    .pill{background:#e1fbff;border:3px solid #8bdcf2;color:#06698f;border-radius:999px;padding:8px 14px;font-weight:900}
+    .trace-area{min-height:415px;border:5px dashed #36b8dc;border-radius:28px;background:#fff;position:relative;overflow:hidden;touch-action:none}
+    .trace-label{position:absolute;left:16px;top:14px;z-index:3;background:#fff8d9;border:2px solid #ffd66b;border-radius:999px;padding:7px 12px;font-weight:900;color:#7b620b}
+    .guide-lines{position:absolute;left:40px;right:40px;top:105px;height:205px;background:linear-gradient(to bottom,transparent 31%,#d5eef7 32%,transparent 33%),linear-gradient(to bottom,transparent 64%,#d5eef7 65%,transparent 66%);z-index:0}
+    svg.trace-svg{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+    #traceText{font-family:Arial,sans-serif;font-weight:900;fill:rgba(7,151,196,.06);stroke:#0797c4;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 18}
+    #drawCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;cursor:crosshair}
+    .write-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .write-box{min-height:120px;border:3px solid #a8e3f2;border-radius:18px;background:linear-gradient(to bottom,transparent 29%,#d4edf7 30%,transparent 31%,transparent 59%,#d4edf7 60%,transparent 61%),white;position:relative;overflow:hidden;touch-action:none}
+    .write-canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+    .actions{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+    .action{border:0;border-radius:15px;padding:12px;background:#06698f;color:white;font-weight:900;cursor:pointer}
+    .action.light{background:#e4f9ff;color:#06698f;box-shadow:inset 0 0 0 2px #8bdcf2}
+    .action.music-on{background:#ff8fb3}
+    .classroom-card{height:270px;border-radius:22px;border:3px solid #a8e3f2;background:linear-gradient(#fff0d5 0 54%,#d79b57 55%);position:relative;overflow:hidden;margin-bottom:14px}
+    .board{position:absolute;right:14px;top:17px;width:132px;height:92px;background:#24633d;border:7px solid #9a632f;border-radius:9px;color:#e8f4df;font-weight:900;text-align:center;padding-top:12px;line-height:1.5}
+    .board:before{content:"Matematika";display:block;font-size:17px;border-bottom:2px solid rgba(255,255,255,.65);margin:0 12px 4px}
+    .window{position:absolute;left:14px;top:17px;width:72px;height:88px;background:linear-gradient(#bff1ff,#fff9cc);border:6px solid #b97936;border-radius:9px}
+    .poster{position:absolute;left:94px;top:25px;width:64px;height:82px;background:#fff7df;border:3px solid #caa56f;border-radius:8px;text-align:center;font-size:12px;font-weight:900;color:#27718a;padding-top:10px;line-height:1.45}
+    .desk{position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(#c9853f,#a96228);border-top:5px solid #8a4d20}
+    .book-open{position:absolute;left:84px;bottom:30px;width:150px;height:60px;background:#fff;border:3px solid #477d48;border-radius:13px;transform:rotate(2deg)}
+    .book-open:before{content:"1 2 3";position:absolute;left:16px;top:15px;font-size:23px;font-weight:900;color:#555}
+    .book-open:after{content:"4 5 6";position:absolute;right:14px;top:15px;font-size:23px;font-weight:900;color:#555}
+    .cartoon-boy{position:absolute;left:76px;bottom:61px;width:118px;height:154px}
+    .cap{position:absolute;left:21px;top:0;width:76px;height:38px;background:#fff;border:3px solid #d8c8c8;border-radius:45px 45px 12px 12px;z-index:5}
+    .hair{position:absolute;left:20px;top:28px;width:78px;height:42px;background:#2b211b;border-radius:45px 45px 18px 18px;z-index:3}
+    .face{position:absolute;left:26px;top:36px;width:68px;height:70px;background:#ffd0a0;border:3px solid #b96e3c;border-radius:50%;z-index:4}
+    .eye{position:absolute;top:67px;width:10px;height:15px;background:#2b211b;border-radius:50%;z-index:6}
+    .eye.l{left:43px}.eye.r{left:70px}
+    .smile{position:absolute;left:53px;top:89px;width:24px;height:12px;border-bottom:3px solid #b4443e;border-radius:50%;z-index:6}
+    .body{position:absolute;left:28px;top:104px;width:72px;height:58px;background:#fff;border:3px solid #d8d8d8;border-radius:18px 18px 8px 8px;z-index:2}
+    .tie{position:absolute;left:58px;top:110px;width:18px;height:45px;background:#bd1f2d;clip-path:polygon(50% 0,100% 18%,72% 100%,28% 100%,0 18%);z-index:4}
+    .arm{position:absolute;left:10px;top:124px;width:55px;height:18px;background:#fff;border:3px solid #d8d8d8;border-radius:18px;transform:rotate(-28deg);z-index:3}
+    .mini-pencil{position:absolute;left:22px;top:132px;width:8px;height:45px;background:#116ca5;border-radius:6px;transform:rotate(-22deg);z-index:6}
+    .objects{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:12px;border-radius:18px;background:#eafaff;min-height:142px;align-content:center}
+    .item{width:40px;height:40px;margin:auto;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 5px,#ffcf70 6px 10px,#1db7d8 11px);box-shadow:0 3px 0 #0b84a9}
+    .item:nth-child(3n){border-radius:12px;background:linear-gradient(135deg,#ffcf70,#ff8fb3)}
+    .item:nth-child(4n){clip-path:polygon(50% 0%,62% 34%,98% 35%,68% 56%,79% 91%,50% 70%,21% 91%,32% 56%,2% 35%,38% 34%);background:#ffd166;box-shadow:none}
+    .progress{display:grid;gap:9px;margin-top:14px}
+    .bar{height:19px;background:#dff7ff;border-radius:999px;overflow:hidden;border:2px solid #91dcef}
+    .fill{height:100%;width:0%;background:linear-gradient(90deg,#0797c4,#7adfca,#ffe16d);border-radius:inherit;transition:width .25s}
+    .message{min-height:50px;border-radius:16px;background:#fff8dc;border:2px solid #ffe18a;padding:10px;font-weight:900;color:#715a09}
+    @media(max-width:980px){.main{grid-template-columns:1fr}.number-grid{grid-template-columns:repeat(5,1fr)}.student{grid-template-columns:1fr}}
+    @media(max-width:560px){.app{padding:8px}header,.main{padding-left:12px;padding-right:12px}.actions,.write-row,.number-grid,.utility{grid-template-columns:repeat(2,1fr)}}
+    @media print{body{background:white}.app{padding:0}.sheet{box-shadow:none;border:3px solid #0792c4}.actions,.utility,.tip{display:none}}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="sheet">
+      <header>
+        <div class="title-row">
+          <div>
+            <h1>Mari Belajar Menulis Angka 1-10</h1>
+            <div class="subtitle">Aplikasi Interaktif Kelas 1 SD</div>
+          </div>
+          <div class="badge">SDIT Ar-Rahmah</div>
+        </div>
+        <div class="student">
+          <label class="field">Nama:<input aria-label="Nama siswa"></label>
+          <label class="field">Tanggal:<input aria-label="Tanggal"></label>
+        </div>
+      </header>
+      <section class="main">
+        <aside class="panel">
+          <h2>Pilih Angka</h2>
+          <div class="number-grid">
+            <button class="number-btn active" data-number="1">1</button>
+            <button class="number-btn" data-number="2">2</button>
+            <button class="number-btn" data-number="3">3</button>
+            <button class="number-btn" data-number="4">4</button>
+            <button class="number-btn" data-number="5">5</button>
+            <button class="number-btn" data-number="6">6</button>
+            <button class="number-btn" data-number="7">7</button>
+            <button class="number-btn" data-number="8">8</button>
+            <button class="number-btn" data-number="9">9</button>
+            <button class="number-btn" data-number="10">10</button>
+          </div>
+          <div class="tip">Pilih angka, dengarkan bunyinya, lalu tebalkan titik-titiknya.</div>
+          <div class="utility">
+            <button id="printBtn" type="button">Cetak</button>
+            <button id="downloadBtn" type="button">Unduh HTML</button>
+          </div>
+        </aside>
+        <section class="panel work">
+          <div class="activity-title">
+            <h2 id="mainTitle">Tebalkan angka 1</h2>
+            <div class="pill" id="readLabel">Baca: satu</div>
+          </div>
+          <div class="trace-area" id="traceArea">
+            <div class="trace-label">Ikuti titik-titik angka</div>
+            <div class="guide-lines"></div>
+            <svg class="trace-svg" viewBox="0 0 620 400" preserveAspectRatio="xMidYMid meet">
+              <text id="traceText" x="310" y="245" text-anchor="middle" font-size="265">1</text>
+            </svg>
+            <canvas id="drawCanvas" width="620" height="400"></canvas>
+          </div>
+          <div class="write-row">
+            <div class="write-box"><canvas class="write-canvas" width="220" height="130" aria-label="Kotak menulis angka 1"></canvas></div>
+            <div class="write-box"><canvas class="write-canvas" width="220" height="130" aria-label="Kotak menulis angka 2"></canvas></div>
+            <div class="write-box"><canvas class="write-canvas" width="220" height="130" aria-label="Kotak menulis angka 3"></canvas></div>
+            <div class="write-box"><canvas class="write-canvas" width="220" height="130" aria-label="Kotak menulis angka 4"></canvas></div>
+          </div>
+          <div class="actions">
+            <button class="action" id="musicBtn">Musik Ceria</button>
+            <button class="action" id="speakBtn">Dengar Angka</button>
+            <button class="action light" id="clearBtn">Hapus</button>
+            <button class="action light" id="doneBtn">Selesai</button>
+            <button class="action" id="nextBtn">Berikutnya</button>
+          </div>
+        </section>
+        <aside>
+          <div class="classroom-card">
+            <div class="window"></div>
+            <div class="poster">Rumus<br>+ tambah<br>- kurang</div>
+            <div class="board">1 + 2 = 3<br>4 + 5 = 9</div>
+            <div class="cartoon-boy">
+              <div class="cap"></div><div class="hair"></div><div class="face"></div>
+              <div class="eye l"></div><div class="eye r"></div><div class="smile"></div>
+              <div class="body"></div><div class="tie"></div><div class="arm"></div><div class="mini-pencil"></div>
+            </div>
+            <div class="desk"></div><div class="book-open"></div>
+          </div>
+          <section class="panel">
+            <h2 id="objectTitle">Jumlah benda: 1</h2>
+            <div class="objects" id="objects"></div>
+          </section>
+          <section class="panel progress">
+            <h2>Progres Belajar</h2>
+            <div class="bar"><div class="fill" id="barFill"></div></div>
+            <div id="progressText">0 dari 10 angka selesai</div>
+            <div class="message" id="message">Mulai dari angka 1. Ikuti titik-titiknya, ya.</div>
+          </section>
+        </aside>
+      </section>
+    </section>
+  </main>
+  <script>
+    const words=["satu","dua","tiga","empat","lima","enam","tujuh","delapan","sembilan","sepuluh"];
+    let current=1,strokes=0,drawing=false,audioCtx=null,musicOn=false,musicTimer=null,noteIndex=0;
+    const completed=new Set();
+    const melody=[523.25,659.25,783.99,659.25,587.33,698.46,783.99,1046.5];
+    const canvas=document.getElementById("drawCanvas");
+    const ctx=canvas.getContext("2d");
+    const buttons=[...document.querySelectorAll(".number-btn")];
+    const writeCanvases=[...document.querySelectorAll(".write-canvas")];
+    const traceText=document.getElementById("traceText");
+    const mainTitle=document.getElementById("mainTitle");
+    const readLabel=document.getElementById("readLabel");
+    const objectTitle=document.getElementById("objectTitle");
+    const objects=document.getElementById("objects");
+    const message=document.getElementById("message");
+    const barFill=document.getElementById("barFill");
+    const progressText=document.getElementById("progressText");
+    const musicBtn=document.getElementById("musicBtn");
+    buttons.forEach(btn=>btn.addEventListener("click",()=>{playPop();selectNumber(Number(btn.dataset.number))}));
+    function selectNumber(n){
+      current=n;strokes=0;clearCanvas();clearPracticeBoxes();
+      mainTitle.textContent="Tebalkan angka "+n;
+      readLabel.textContent="Baca: "+words[n-1];
+      objectTitle.textContent="Jumlah benda: "+n;
+      traceText.textContent=String(n);
+      traceText.setAttribute("font-size",n===10?"205":"265");
+      traceText.setAttribute("y",n===10?"240":"245");
+      buttons.forEach(btn=>btn.classList.toggle("active",Number(btn.dataset.number)===n));
+      renderObjects(n);
+      message.textContent="Ikuti titik-titik angka "+n+", lalu tulis sendiri di kotak bawah.";
+    }
+    function renderObjects(n){
+      objects.innerHTML="";
+      for(let i=0;i<n;i++){
+        const item=document.createElement("div");
+        item.className="item";
+        objects.appendChild(item);
+      }
+    }
+    function getPoint(evt,targetCanvas=canvas){
+      const rect=targetCanvas.getBoundingClientRect();
+      const clientX=evt.touches?evt.touches[0].clientX:evt.clientX;
+      const clientY=evt.touches?evt.touches[0].clientY:evt.clientY;
+      return{x:(clientX-rect.left)*(targetCanvas.width/rect.width),y:(clientY-rect.top)*(targetCanvas.height/rect.height)};
+    }
+    function startDraw(evt){evt.preventDefault();drawing=true;const p=getPoint(evt);ctx.beginPath();ctx.moveTo(p.x,p.y);playPop()}
+    function moveDraw(evt){
+      if(!drawing)return;
+      evt.preventDefault();
+      const p=getPoint(evt);
+      ctx.lineWidth=15;ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle="#ff8fb3";ctx.lineTo(p.x,p.y);ctx.stroke();strokes++;
+    }
+    function stopDraw(){drawing=false}
+    canvas.addEventListener("mousedown",startDraw);
+    canvas.addEventListener("mousemove",moveDraw);
+    canvas.addEventListener("mouseup",stopDraw);
+    canvas.addEventListener("mouseleave",stopDraw);
+    canvas.addEventListener("touchstart",startDraw,{passive:false});
+    canvas.addEventListener("touchmove",moveDraw,{passive:false});
+    canvas.addEventListener("touchend",stopDraw);
+    function clearCanvas(){ctx.clearRect(0,0,canvas.width,canvas.height)}
+    function clearPracticeBoxes(){
+      writeCanvases.forEach(item=>item.getContext("2d").clearRect(0,0,item.width,item.height));
+    }
+    function setupWriteCanvas(item){
+      const itemCtx=item.getContext("2d");
+      let writing=false;
+      function startWrite(evt){
+        evt.preventDefault();
+        writing=true;
+        const p=getPoint(evt,item);
+        itemCtx.beginPath();
+        itemCtx.moveTo(p.x,p.y);
+        playPop();
+      }
+      function moveWrite(evt){
+        if(!writing)return;
+        evt.preventDefault();
+        const p=getPoint(evt,item);
+        itemCtx.lineWidth=10;
+        itemCtx.lineCap="round";
+        itemCtx.lineJoin="round";
+        itemCtx.strokeStyle="#ff8fb3";
+        itemCtx.lineTo(p.x,p.y);
+        itemCtx.stroke();
+        strokes++;
+      }
+      function stopWrite(){writing=false}
+      item.addEventListener("mousedown",startWrite);
+      item.addEventListener("mousemove",moveWrite);
+      item.addEventListener("mouseup",stopWrite);
+      item.addEventListener("mouseleave",stopWrite);
+      item.addEventListener("touchstart",startWrite,{passive:false});
+      item.addEventListener("touchmove",moveWrite,{passive:false});
+      item.addEventListener("touchend",stopWrite);
+    }
+    writeCanvases.forEach(setupWriteCanvas);
+    document.getElementById("clearBtn").addEventListener("click",()=>{strokes=0;clearCanvas();clearPracticeBoxes();playPop();message.textContent="Coretan dihapus. Coba tebalkan dan tulis lagi dengan pelan dan rapi."});
+    document.getElementById("nextBtn").addEventListener("click",()=>{selectNumber(current===10?1:current+1);playPop()});
+    document.getElementById("doneBtn").addEventListener("click",()=>{
+      ensureAudio();
+      if(strokes<8){
+        playTone(220,.16,"sine",.05);
+        message.textContent="Tebalkan dulu angka "+current+" sampai terlihat jelas.";
+        speak("Ayo coba lagi. Tebalkan angka "+words[current-1]+" dengan pelan.");
+        return;
+      }
+      completed.add(current);updateProgress();playSuccess();
+      message.textContent="Hebat. Angka "+current+" selesai.";
+      speak("Hebat. Angka "+words[current-1]+" selesai.");
+    });
+    function updateProgress(){
+      barFill.style.width=completed.size*10+"%";
+      progressText.textContent=completed.size+" dari 10 angka selesai";
+      buttons.forEach(btn=>{
+        const n=Number(btn.dataset.number);
+        btn.textContent=completed.has(n)?n+" ✓":n;
+      });
+    }
+    document.getElementById("speakBtn").addEventListener("click",()=>{ensureAudio();playPop();speak("Angka "+words[current-1]+". Ayo tebalkan angka "+words[current-1]+".")});
+    musicBtn.addEventListener("click",()=>musicOn?stopMusic():startMusic());
+    function ensureAudio(){
+      if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+      if(audioCtx.state==="suspended")audioCtx.resume();
+    }
+    function playTone(freq,duration=.18,type="sine",volume=.08){
+      if(!audioCtx)return;
+      const osc=audioCtx.createOscillator();
+      const gain=audioCtx.createGain();
+      osc.type=type;osc.frequency.value=freq;
+      gain.gain.setValueAtTime(.0001,audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(volume,audioCtx.currentTime+.02);
+      gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+duration);
+      osc.connect(gain);gain.connect(audioCtx.destination);
+      osc.start();osc.stop(audioCtx.currentTime+duration+.02);
+    }
+    function playPop(){if(!musicOn)return;playTone(740,.08,"triangle",.05);setTimeout(()=>playTone(980,.08,"triangle",.04),70)}
+    function playSuccess(){if(!musicOn)return;[523.25,659.25,783.99,1046.5].forEach((f,i)=>setTimeout(()=>playTone(f,.14,"sine",.07),i*115))}
+    function startMusic(){
+      ensureAudio();musicOn=true;musicBtn.textContent="Matikan Musik";musicBtn.classList.add("music-on");
+      message.textContent="Musik ceria aktif. Ayo belajar angka dengan gembira.";
+      clearInterval(musicTimer);
+      musicTimer=setInterval(()=>{playTone(melody[noteIndex%melody.length],.22,"sine",.035);noteIndex++},420);
+    }
+    function stopMusic(){
+      musicOn=false;musicBtn.textContent="Musik Ceria";musicBtn.classList.remove("music-on");
+      clearInterval(musicTimer);message.textContent="Musik dimatikan. Kamu tetap bisa menekan Dengar Angka.";
+    }
+    function speak(text){
+      if("speechSynthesis" in window){
+        speechSynthesis.cancel();
+        const u=new SpeechSynthesisUtterance(text);
+        u.lang="id-ID";u.rate=.82;u.pitch=1.08;speechSynthesis.speak(u);
+      }else message.textContent=text;
+    }
+    document.getElementById("printBtn").addEventListener("click",()=>window.print());
+    document.getElementById("downloadBtn").addEventListener("click",()=>{
+      const html="<!DOCTYPE html>\\n"+document.documentElement.outerHTML;
+      const blob=new Blob([html],{type:"text/html"});
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement("a");
+      a.href=url;
+      a.download="aplikasi_generator_menulis_angka_1_10.html";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+    selectNumber(1);
+  </script>
+</body>
+</html>
